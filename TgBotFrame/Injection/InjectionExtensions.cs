@@ -59,4 +59,23 @@ public static class InjectionExtensions
                 .WaitAndRetryAsync(delay);
         }
     }
+
+    public static IServiceCollection AddTelegramHttpClientWithTransmitter(this IServiceCollection serviceCollection)
+    {
+        serviceCollection.AddScoped<TelegramTransmitHandler>();
+        serviceCollection.AddHttpClient<ITelegramBotClient, TelegramBotClient>()
+            .SetHandlerLifetime(TimeSpan.FromMinutes(3))
+            .AddPolicyHandler(PolicySelector)
+            .AddHttpMessageHandler<TelegramTransmitHandler>();
+
+        return serviceCollection;
+
+        static IAsyncPolicy<HttpResponseMessage> PolicySelector(HttpRequestMessage request)
+        {
+            IEnumerable<TimeSpan> delay = Backoff.DecorrelatedJitterBackoffV2(TimeSpan.FromSeconds(1), 5);
+
+            return HttpPolicyExtensions.HandleTransientHttpError()
+                .WaitAndRetryAsync(delay);
+        }
+    }
 }

@@ -13,5 +13,7 @@
   <Project Path="TgBotFrame.Commands/TgBotFrame.Commands.csproj" />
   <Project Path="TgBotFrame.Example/TgBotFrame.Example.csproj" />
   <Project Path="TgBotFrame.Tests/TgBotFrame.Tests.csproj" />
+  <Project Path="TgBotFrame.Transmitter.Shared/TgBotFrame.Transmitter.Shared.csproj" Id="0d2f3838-9753-4a4a-bb58-8cfa2d145646" />
+  <Project Path="TgBotFrame.Transmitter/TgBotFrame.Transmitter.csproj" Id="fe630294-32ca-4dec-87a2-a6603468232e" />
   <Project Path="TgBotFrame/TgBotFrame.csproj" />
 </Solution>

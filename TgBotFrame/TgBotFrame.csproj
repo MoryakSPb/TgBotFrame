@@ -38,4 +38,8 @@
 		<PackageReference Include="System.Threading.RateLimiting" />
 		<PackageReference Include="Telegram.Bot" />
 	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\TgBotFrame.Transmitter.Shared\TgBotFrame.Transmitter.Shared.csproj" />
+	</ItemGroup>
 </Project>

@@ -43,7 +43,8 @@ const string sqliteConnectionString = "Data Source=../data/sqlite/example.sqlite
 string? tgToken = builder.Configuration.GetConnectionString("Telegram");
 builder.Services.AddFeatureManagement();
 
-builder.Services.AddTelegramHttpClient();
+builder.Services.Configure<TransmitOptions>(builder.Configuration.GetSection("Transmitter"));
+builder.Services.AddTelegramHttpClientWithTransmitter();
 builder.Services.AddSingleton<ITelegramBotClient, TelegramBotClient>(provider =>
 {
     IHttpClientFactory factory = provider.GetRequiredService<IHttpClientFactory>();
