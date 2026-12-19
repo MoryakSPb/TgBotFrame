@@ -18,7 +18,7 @@ public record HttpPackedMessageResponse : HttpPackedMessage
         await using Stream stream = await message.Content.ReadAsStreamAsync(cancellationToken);
         int length = (int)stream.Length;
         byte[] array = new byte[length];
-        await stream.ReadAsync(array.AsMemory(0, length), cancellationToken);
+        await stream.ReadExactlyAsync(array.AsMemory(0, length), cancellationToken);
 
         return new()
         {
