@@ -16,15 +16,15 @@ COPY ["Directory.Build.props","."]
 COPY ["Directory.Build.targets","."]
 COPY ["TgBotFrame.Transmitter/TgBotFrame.Transmitter.csproj","TgBotFrame.Transmitter/"]
 COPY ["TgBotFrame.Transmitter.Shared/TgBotFrame.Transmitter.Shared.csproj","TgBotFrame.Transmitter.Shared/"]
-RUN dotnet restore "./TgBotFrame.Transmitter/TgBotFrame.Transmitter.csproj"
+RUN dotnet restore "./TgBotFrame.Transmitter/TgBotFrame.Transmitter.csproj" -p:TargetFrameworks=net10.0
 COPY . .
 WORKDIR "/src/TgBotFrame.Transmitter"
-RUN dotnet build "./TgBotFrame.Transmitter.csproj" -f net10.0 -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet build "./TgBotFrame.Transmitter.csproj" -f net10.0 -c $BUILD_CONFIGURATION -o /app/build -p:TargetFrameworks=net10.0
 
 # Этот этап используется для публикации проекта службы, который будет скопирован на последний этап
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./TgBotFrame.Transmitter.csproj" -f net10.0 -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./TgBotFrame.Transmitter.csproj" -f net10.0 -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false -p:TargetFrameworks=net10.0
 
 # Этот этап используется в рабочей среде или при запуске из VS в обычном режиме (по умолчанию, когда конфигурация отладки не используется)
 FROM base AS final
