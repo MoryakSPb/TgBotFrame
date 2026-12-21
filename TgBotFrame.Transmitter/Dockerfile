@@ -19,6 +19,7 @@ COPY ["TgBotFrame.Transmitter.Shared/TgBotFrame.Transmitter.Shared.csproj","TgBo
 RUN dotnet restore "./TgBotFrame.Transmitter/TgBotFrame.Transmitter.csproj" -p:TargetFrameworks=net10.0
 COPY . .
 WORKDIR "/src/TgBotFrame.Transmitter"
+RUN rm -f /src/global.json
 RUN dotnet build "./TgBotFrame.Transmitter.csproj" -f net10.0 -c $BUILD_CONFIGURATION -o /app/build -p:TargetFrameworks=net10.0
 
 # Этот этап используется для публикации проекта службы, который будет скопирован на последний этап
